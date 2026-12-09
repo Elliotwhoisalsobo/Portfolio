@@ -1,0 +1,67 @@
+.hackathon-cat {
+  --reveal: 100%;
+  --ink: #f1edff;
+  --paper: #393052;
+  --edge: #b3a0ea;
+  --roll: #655083;
+  max-width: 860px;
+  margin-inline: auto;
+  padding-top: 114px;
+}
+.hackathon-track { position: relative; margin: 0 32px 0 152px; }
+.hackathon-cat .award-list {
+  max-width: none;
+  margin: 0;
+  padding: 8px 24px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--edge);
+  clip-path: inset(0 calc(100% - var(--reveal)) 0 0);
+}
+.hackathon-cat .award-list li { padding: 16px 0; gap: 16px; }
+.hackathon-cat .award-list li + li { border-color: color-mix(in srgb, var(--ink) 20%, transparent); }
+.hackathon-cat .award-list h3,
+.hackathon-cat .award-list p,
+.hackathon-cat .award-list span { color: var(--ink); }
+.hackathon-cat .award-list p { opacity: 0.8; }
+.hackathon-runner { position: absolute; left: var(--reveal); top: 0; bottom: 0; width: 0; pointer-events: none; }
+.hackathon-roller {
+  position: absolute;
+  inset: -3px auto -3px -14px;
+  width: 28px;
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--roll), var(--edge) 48%, var(--roll));
+  box-shadow: 7px 4px 0 #0003;
+}
+.hackathon-roller::before { content: ""; position: absolute; top: -8px; left: -2px; width: 28px; height: 17px; border: 3px double var(--edge); border-radius: 50%; background: var(--roll); }
+.hackathon-walker { position: absolute; width: 168px; height: 104px; max-width: none; left: -152px; top: -102px; overflow: visible; fill: #191f2e; stroke: #f0f2f5; stroke-width: 4; stroke-linejoin: miter; }
+.hackathon-walker .walker-leg { --leg-edge: #f0f2f5; --leg-fill: #191f2e; }
+.hackathon-walker .walker-leg-far { --leg-edge: #8895ac; --leg-fill: #252d3d; }
+.hackathon-walker .walker-leg-edge { fill: none; stroke: var(--leg-edge); stroke-width: 10; stroke-linejoin: round; }
+.hackathon-walker .walker-leg-inside { fill: none; stroke: var(--leg-fill); stroke-width: 5; stroke-linejoin: round; }
+.hackathon-walker .walker-paw { fill: var(--leg-fill); stroke: var(--leg-edge); stroke-width: 2; }
+.hackathon-walker .walker-eyes { stroke: none; transform-box: fill-box; transform-origin: center; animation: walker-blink 5.2s infinite; }
+@keyframes walker-blink { 0%, 43%, 47%, 100% { transform: scaleY(1); } 45% { transform: scaleY(0.12); } }
+.hackathon-cat.rug .award-list { border-block: 9px double var(--edge); background-image: repeating-linear-gradient(0deg, transparent 0 3px, #ffffff06 3px 4px); }
+.hackathon-cat.paper { --ink: #352c26; --paper: #eee2c9; --edge: #ba9b69; --roll: #b89a6b; }
+.hackathon-cat.paper .award-list { border-width: 1px; border-top: 6px solid var(--edge); }
+.hackathon-cat.paper .hackathon-roller { width: 34px; left: -17px; }
+.hackathon-cat.paper .hackathon-roller::before { width: 34px; height: 22px; border: 6px double #6f5637; }
+.hackathon-cat.fold { --ink: #e2f5ed; --paper: #233e3b; --edge: #93c5b2; --roll: #3c7263; }
+.hackathon-cat.fold .award-list { background-image: repeating-linear-gradient(90deg, transparent 0 calc(20% - 2px), #93c5b24a calc(20% - 2px) 20%); }
+.hackathon-cat.fold .hackathon-roller { border-radius: 0; width: 36px; left: -18px; background: repeating-linear-gradient(90deg, var(--roll) 0 6px, var(--edge) 6px 9px); clip-path: polygon(0 0, 100% 2%, 100% 98%, 0 100%); }
+.hackathon-cat.fold .hackathon-roller::before { display: none; }
+@media (max-width: 600px) {
+  .hackathon-cat { padding-top: 88px; }
+  .hackathon-track { margin-left: 102px; margin-right: 20px; }
+  .hackathon-cat .award-list { padding: 8px 12px; }
+  .hackathon-cat .award-list li { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .hackathon-cat .award-list span { text-align: left; }
+  .hackathon-walker { width: 112px; height: 69.333px; left: -101.333px; top: -68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hackathon-cat .award-list { clip-path: none; }
+  .hackathon-runner { left: 100%; }
+  .hackathon-walker .walker-eyes { animation: none; }
+}

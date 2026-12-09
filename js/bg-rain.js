@@ -65,11 +65,31 @@ function formaat() {
 }
 addEventListener("resize", formaat);
 
+// Geen regen voor gebruikers met prefers-reduced-motion: de valbeweging
+// is precies wat zij willen vermijden.
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 const klok = new THREE.Clock();
-function lus() {
+let run = 0; // epoch: oude lus-callbacks stoppen zodra run niet meer klopt
+
+function lus(id) {
+  if (id !== run) return;
   stap(Math.min(klok.getDelta(), 0.1));
   renderer.render(scene, camera);
-  requestAnimationFrame(lus);
+  requestAnimationFrame(() => lus(id));
 }
 
-lus();
+function start() {
+  if (REDUCED.matches) return;
+  const id = ++run;
+  klok.getDelta(); // grote eerste stap voorkomen
+  requestAnimationFrame(() => lus(id));
+}
+
+function stop() {
+  run++;
+  renderer.clear(); // beeld weer leeg, geen bevroren strepen
+}
+
+REDUCED.addEventListener("change", () => (REDUCED.matches ? stop() : start()));
+
+start();

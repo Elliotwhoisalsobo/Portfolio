@@ -15,6 +15,9 @@
   --gold: #e2b455;
   --sans: "Space Grotesk", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* Animatietokens: zie de web-animatie richtlijnen (easing.dev) */
+  --ease-out-smooth: cubic-bezier(0.16, 1, 0.3, 1); /* grote bewegingen, reveals */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* hovers, kleine trilling */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -87,7 +90,7 @@ a:hover { color: var(--ink); }
   background: linear-gradient(180deg, #b0a6ff, var(--accent));
   padding: 0.75rem 1.3rem; border-radius: 8px;
   box-shadow: 0 4px 0 var(--accent-deep);
-  transition: filter 0.15s ease, box-shadow 0.1s ease, transform 0.1s ease;
+  transition: filter 0.15s var(--ease-spring), box-shadow 0.1s var(--ease-spring), transform 0.1s var(--ease-spring);
 }
 .btn-accent:hover { filter: brightness(1.07); color: var(--bg); }
 .btn-accent:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-deep); }
@@ -100,7 +103,7 @@ a:hover { color: var(--ink); }
   border: 1px solid var(--line);
   padding: 0.75rem 1.3rem; border-radius: 8px;
   box-shadow: 0 3px 0 var(--card-edge);
-  transition: border-color 0.15s ease, box-shadow 0.1s ease, transform 0.1s ease;
+  transition: border-color 0.15s var(--ease-spring), box-shadow 0.1s var(--ease-spring), transform 0.1s var(--ease-spring);
 }
 .btn-outline:hover { border-color: #59647b; color: var(--ink); }
 .btn-outline:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--card-edge); }
@@ -109,8 +112,13 @@ a:hover { color: var(--ink); }
 .btn-sm:active { box-shadow: 0 1px 0 var(--accent-deep); }
 
 /* ============ Hero ============ */
-.hero { padding: 7rem 0 3rem; }
-.hero .container { text-align: center; }
+.hero {
+  padding: 3rem 0;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+.hero .container { text-align: center; width: 100%; }
 .hero h1 {
   font-size: clamp(2.4rem, 6vw, 4rem);
   font-weight: 700; line-height: 1.1; letter-spacing: -0.02em;
@@ -126,14 +134,12 @@ a:hover { color: var(--ink); }
 .hero .lede { margin-inline: auto; margin-bottom: 1.5rem; }
 .hero-links { list-style: none; display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; }
 .hero-stats {
-  list-style: none; display: flex; justify-content: center;
-  gap: 0; margin-top: 1.5rem;
+  list-style: none; display: flex; flex-direction: column;
+  align-items: center; gap: 0.5rem; margin-top: 1.5rem;
 }
 .hero-stats li {
   display: flex; align-items: baseline; gap: 0.45rem;
-  padding-inline: 1.25rem;
 }
-.hero-stats li + li { border-left: 1px solid var(--line); }
 .hero-stats strong {
   font-size: 1.4rem; font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -235,7 +241,7 @@ a:hover { color: var(--ink); }
     0 14px 28px rgba(0, 0, 0, 0.38);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .project { transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; }
+  .project { transition: transform 0.22s var(--ease-spring), box-shadow 0.22s var(--ease-spring), border-color 0.22s var(--ease-spring); }
   .project:hover {
     transform: perspective(900px) translateY(-5px) rotateX(1.6deg);
     border-color: #59647b;
@@ -350,8 +356,11 @@ a:hover { color: var(--ink); }
 .contact-list { list-style: none; display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; }
 /* Paarse hover, net als de icoonknoppen in de header */
 .contact-list .btn-outline:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-/* De titel licht op zodra hij na een klik op Contact in beeld komt. */
-.contact-title.pulse-actief { animation: contact-pulse 0.9s ease 0.2s 1; }
+/* De titel licht op zodra hij na een klik op Contact in beeld komt.
+   Onder prefers-reduced-motion speelt de puls helemaal niet. */
+@media (prefers-reduced-motion: no-preference) {
+  .contact-title.pulse-actief { animation: contact-pulse 0.9s var(--ease-out-smooth) 0.2s 1; }
+}
 @keyframes contact-pulse {
   0%   { transform: scale(1); color: var(--ink); }
   40%  { transform: scale(1.28); color: var(--accent); text-shadow: 0 0 42px rgba(139, 124, 255, 0.9); }
@@ -365,7 +374,7 @@ a:hover { color: var(--ink); }
 
 /* ============ Scroll-reveal ============ */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.35s var(--ease-out-smooth), transform 0.35s var(--ease-out-smooth); }
   .reveal.visible { opacity: 1; transform: none; }
 }
 
@@ -375,7 +384,7 @@ a:hover { color: var(--ink); }
 
 /* ============ Mobiel ============ */
 @media (max-width: 700px) {
-  .hero { padding: 5.5rem 0 2rem; }
+  .hero { padding: 2rem 0; }
   .section { padding: 2.25rem 0; }
   .projects { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; row-gap: 4.5rem; }
@@ -389,22 +398,15 @@ a:hover { color: var(--ink); }
   }
   .nav-links.open { display: flex; }
 }
-
-@media (max-width: 480px) {
-  .hero-stats { flex-direction: column; align-items: center; gap: 0.5rem; }
-  .hero-stats li + li { border-left: 0; }
-}
-
-/* Achtergrond: regenlijnen met Three.js (zie js/bg-rain.js) */
+/* Achtergrond: statisch raster; de regen (Three.js) is verwijderd uit index.html */
 #bg-app {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-}
-#bg-app canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
+  background-image:
+    linear-gradient(rgba(139, 124, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 124, 255, 0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
 }

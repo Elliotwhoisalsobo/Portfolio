@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <title>Projectdetails: drie ontwerpen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
+  <style>
+    body { background: #171c29; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    main { max-width: 1480px; margin: auto; padding: 56px 24px; }
+    .intro { max-width: 760px; margin: 0 auto 56px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.12; margin-bottom: 20px; }
+    .intro p, .design-intro p { color: var(--muted); }
+    .intro nav { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .intro nav a { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; }
+    .design { padding: 40px 0 64px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+    .design-intro { max-width: 760px; margin: 0 auto 28px; }
+    .design-intro h2 { font-size: 1.65rem; margin-bottom: 8px; }
+    .demo-group { max-width: 760px; margin: 0 auto 28px; }
+    .demo-group > h3 { font-size: 1rem; margin: 0 0 14px; color: var(--muted); }
+    .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+    .demo-card { min-width: 0; min-height: 310px; }
+    /* Het zijpaneel moet aan de kaart vast blijven, ook bij hover. */
+    .demo-card.project:hover { transform: none; }
+    .demo-card > p { font-size: 0.95rem; }
+    .demo-card .p-tags { margin: 8px 0 12px; }
+    .demo-card .p-tags li { font-size: 0.72rem; }
+    .demo-card details { margin-top: auto; }
+    summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 12px 0 0; border-top: 1px solid var(--line); color: var(--accent-2); font-size: 0.85rem; font-weight: 600; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary i { flex: none; font-size: 1.15rem; }
+    details[open] > summary { color: var(--ink); }
+    details[open] > summary i { transform: rotate(180deg); }
+    .detail-panel { --enter-x: 0px; --enter-y: -6px; margin-top: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: #1b2030; }
+    .detail-panel h4 { font-size: 1rem; margin-bottom: 8px; }
+    .detail-panel .sample { font-size: 0.75rem; color: var(--muted); margin-bottom: 16px; }
+    .detail-panel dl { margin: 0; }
+    .detail-panel dt { color: var(--accent-2); font-size: 0.8rem; font-weight: 600; margin-top: 14px; }
+    .detail-panel dd { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.55; }
+    .detail-panel dt:first-child { margin-top: 0; }
+    .demo-card:has(details[open]) { border-color: var(--accent); }
+    .attached .detail-panel { background: #e9e7f2; color: #222737; border-color: #e9e7f2; border-radius: 3px; box-shadow: 4px 5px 0 #8b7cff; }
+    .attached .detail-panel dt { color: #5343a1; }
+    .attached .detail-panel dd, .attached .detail-panel .sample { color: #45495c; }
+    .attached summary { color: #c4baff; }
+    .dossier .detail-panel { border-radius: 0; border-top: 3px solid var(--accent-2); background: #111722; }
+    .dossier .detail-panel h4 { font-family: var(--mono); font-size: 0.85rem; }
+    .dossier .detail-panel dl { border-left: 1px solid var(--line); padding-left: 14px; }
+    .dossier .detail-panel dt { font-family: var(--mono); }
+    .dossier summary { background: #111722; border: 1px solid var(--line); border-radius: 6px; padding: 10px; }
+    @media (min-width: 1380px) {
+      .side .detail-panel { position: absolute; top: 0; width: 270px; margin: 0; --enter-y: 0px; }
+      .side-left .detail-panel { right: calc(100% + 20px); --enter-x: 8px; }
+      .side-right .detail-panel { left: calc(100% + 20px); --enter-x: -8px; }
+      .side:has(details[open]) { min-height: 390px; }
+      .side .detail-panel::before { content: ""; position: absolute; top: 28px; width: 20px; height: 1px; background: var(--accent); }
+      .side-left .detail-panel::before { left: 100%; }
+      .side-right .detail-panel::before { right: 100%; }
+      .attached .side-left .detail-panel { right: 100%; border-radius: 10px 0 0 10px; }
+      .attached .side-right .detail-panel { left: 100%; border-radius: 0 10px 10px 0; }
+      .attached .side .detail-panel::before { display: none; }
+    }
+    @media (max-width: 600px) {
+      main { padding: 32px 16px; }
+      .demo-grid { grid-template-columns: 1fr; }
+      .demo-card { min-height: auto; }
+      .design { padding-bottom: 32px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      details[open] .detail-panel { animation: panel-in 220ms var(--ease-out-smooth); }
+      @keyframes panel-in { from { opacity: 0; transform: translate(var(--enter-x), var(--enter-y)); } to { opacity: 1; transform: none; } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Een kijkje onder de projectkaart.</h1>
+      <p>Drie werkende ontwerpen voor technische details en afwegingen. Open meerdere kaarten om links en rechts te vergelijken. Onder 1380 pixels verschijnen alle panelen onder hun kaart.</p>
+      <p>De projectbeschrijvingen en technieken komen uit de portfolio. De afwegingen zijn voorbeeldvragen, geen claims over de uitvoering.</p>
+      <nav aria-label="Ontwerpen">
+        <a href="#los">1. Losse zijpanelen</a>
+        <a href="#aangehecht">2. Aangehecht notitieblad</a>
+        <a href="#dossier">3. Technisch dossier</a>
+        <a href="index.html#work">Huidige portfolio</a>
+      </nav>
+    </header>
+    <noscript><p>Schakel JavaScript in om de drie projectoverzichten te bekijken.</p></noscript>
+    <section class="design" id="los" aria-labelledby="los-title">
+      <header class="design-intro"><h2 id="los-title">1. Losse zijpanelen</h2><p>De kaart blijft centraal. Een verbindingslijn koppelt de extra uitleg aan het project. De bestaande donkere stijl blijft behouden.</p></header>
+    </section>
+    <section class="design attached" id="aangehecht" aria-labelledby="aangehecht-title">
+      <header class="design-intro"><h2 id="aangehecht-title">2. Aangehecht notitieblad</h2><p>Een licht paneel sluit direct op de kaart aan. Het contrast maakt het verschil tussen projectsamenvatting en technische toelichting zichtbaar.</p></header>
+    </section>
+    <section class="design dossier" id="dossier" aria-labelledby="dossier-title">
+      <header class="design-intro"><h2 id="dossier-title">3. Technisch dossier</h2><p>Een donker paneel met monospace labels en een vaste leesvolgorde: techniek, afweging, controle. De knop heeft een eigen achtergrond.</p></header>
+    </section>
+  </main>
+  <script>
+    "use strict";
+    const projects = [
+      { name: "LexVind", group: "Openbaar", side: "left", type: "Startup", text: "Helpt advocaten gevonden te worden via AI agenten.", stack: ["Nuxt 4", "TypeScript", "Supabase", "GEO"], decision: "Welke gegevens horen in Supabase en welke blijven in de applicatie?", check: "Hoe meet je of een aanpassing de vindbaarheid verbetert?" },
+      { name: "Beehive Analytics", group: "Openbaar", side: "right", type: "Onderzoek", text: "Onderzoek naar de gezondheid van bijenkasten met sensorgegevens en machine learning.", stack: ["Jupyter", "Python", "IoT"], decision: "Hoe ga je om met ontbrekende of afwijkende sensormetingen?", check: "Hoe controleer je voorspellingen voor een nog niet geziene bijenkast?" },
+      { name: "IoT Web Controller", group: "Openbaar", type: "Webapplicatie", text: "Een Raspberry Pi op afstand bedienen via een website, met realtime sensorgegevens.", stack: ["Raspberry Pi", "Vue 3", "Node.js", "WebSockets"], decision: "Waarom is een WebSocket verbinding passend voor deze bediening?", check: "Wat gebeurt er met een commando wanneer de verbinding wegvalt?" },
+      { name: "VaultViewer", group: "Openbaar", type: "Desktopapplicatie", text: "Een desktopapplicatie die gevoelige gegevens toont op basis van de rol van de gebruiker.", stack: ["C#", "WPF", "MySQL", "IAM"], decision: "Waar controleer je de toegangsrechten voor een gegeven?", check: "Hoe test je dat een gebruiker geen gegevens van een andere rol kan opvragen?" },
+      { name: "LokImpact", group: "Privé", side: "left", type: "Toegepast onderzoek", text: "Onderzoek bij Thomas More naar het effect van stadsevenementen op lokale winkels.", stack: ["Python", "Statistiek", "Jupyter Notebook"], decision: "Hoe onderscheid je het effect van een evenement van andere invloeden?", check: "Welke onzekerheden horen bij de conclusies?" },
+      { name: "Salary Recommender", group: "Privé", side: "right", type: "Data product", text: "Een aanbevelingssysteem voor realistische loonvorken voor Belgische IT en data professionals.", stack: ["ML", "Google Cloud", "C#", "Docker"], decision: "Hoe bepaal je een loonvork in plaats van één schatting?", check: "Voor welke profielen zijn er te weinig gegevens voor een bruikbare aanbeveling?" },
+      { name: "Event Arena", group: "Privé", type: "Data engineering", text: "Haalbaarheidsonderzoek naar het samenbrengen van gescrapete vermeldingen in één traceerbare database.", stack: ["PostgreSQL", "Data modellering", "ETL"], decision: "Hoe herken je dubbele vermeldingen uit verschillende bronnen?", check: "Hoe kan een gebruiker een gegeven terugvinden in de oorspronkelijke bron?" },
+      { name: "Expertise Finder", group: "Privé", type: "Hackathon", text: "Een interne kennisdatabase om collega's met een specifieke expertise te vinden.", stack: ["Supabase", "Node.js", "Vue 3"], decision: "Hoe leg je expertise vast zodat collega's erop kunnen zoeken?", check: "Hoe blijven de expertiseprofielen actueel?" }
+    ];
+    for (const design of document.querySelectorAll(".design")) {
+      for (const group of ["Openbaar", "Privé"]) {
+        const section = document.createElement("div");
+        section.className = "demo-group";
+        section.innerHTML = `<h3>${group}</h3><div class="demo-grid"></div>`;
+        for (const project of projects.filter((item) => item.group === group)) {
+          const card = document.createElement("article");
+          card.className = `project demo-card${project.side ? ` side side-${project.side}` : ""}`;
+          card.innerHTML = `
+            <div class="p-head"><h3>${project.name}</h3><span class="p-badge">${project.type}</span></div>
+            <p>${project.text}</p>
+            <ul class="p-tags">${project.stack.map((tag) => `<li>${tag}</li>`).join("")}</ul>
+            <details>
+              <summary><span>Bekijk technische details en afwegingen<span class="sr-only"> van ${project.name}</span></span><i class="ph ph-caret-down" aria-hidden="true"></i></summary>
+              <div class="detail-panel">
+                <h4>${project.name}: technische details</h4>
+                <p class="sample">Voorbeeldinhoud: afwegingen nog invullen.</p>
+                <dl><dt>Techniek</dt><dd>${project.stack.join(", ")}</dd><dt>Afweging</dt><dd>${project.decision}</dd><dt>Controle</dt><dd>${project.check}</dd></dl>
+              </div>
+            </details>`;
+          section.querySelector(".demo-grid").append(card);
+        }
+        design.append(section);
+      }
+    }
+  </script>
+</body>
+</html>

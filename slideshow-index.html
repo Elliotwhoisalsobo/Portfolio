@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="slideshow">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tekstkleurvarianten voor het portfolio van Bo</title>
-  <meta name="description" content="Zes paarse kleurvarianten voor gemarkeerde tekst in het portfolio van Bo Vermote.">
-  <meta name="robots" content="noindex, nofollow">
-  <meta property="og:title" content="Tekstkleurvarianten voor het portfolio van Bo Vermote">
-  <meta property="og:description" content="Vergelijking van zes kleuren voor gemarkeerde tekst.">
+  <meta name="robots" content="noindex">
+  <title>Portfolio Bo</title>
+  <meta name="description" content="Bo Vermote: data student from Mechelen, founder of LexVind (which helps lawyers get found by AI agents) and builder of a salary recommender for prospective employees.">
+  <meta property="og:title" content="Bo Vermote: data student & builder">
+  <meta property="og:description" content="Data student, researcher, teacher, founder. I turn raw data into working software.">
   <meta property="og:type" content="website">
   <link rel="icon" href="sleeping_cat_zzz_fixed.gif" type="image/gif">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,112 +15,39 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/kat-footer.css">
-  <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
+  <link rel="stylesheet" href="css/hackathon-cat.css">
+  <link rel="stylesheet" href="css/slideshow.css">
   <style>
-    body[data-accent="violet"] {
-      --tekst-a: #8b7cff;
-      --tekst-b: #b7adff;
-      --tekst-vast: #a89cff;
-      --tekst-link: #aaa2df;
-    }
-    body[data-accent="lavendel"] {
-      --tekst-a: #9488c7;
-      --tekst-b: #c9bee8;
-      --tekst-vast: #b5a9dc;
-      --tekst-link: #bdb3dc;
-    }
-    body[data-accent="pruim"] {
-      --tekst-a: #a4759b;
-      --tekst-b: #d1a8c8;
-      --tekst-vast: #c095b7;
-      --tekst-link: #c4a0bb;
-    }
-    body[data-accent="indigo"] {
-      --tekst-a: #7f7ab2;
-      --tekst-b: #b1b3d8;
-      --tekst-vast: #a19fd1;
-      --tekst-link: #aaaed1;
-    }
-    body[data-accent="rookpaars"] {
-      --tekst-a: #918ba1;
-      --tekst-b: #c0bacb;
-      --tekst-vast: #aaa4b8;
-      --tekst-link: #b3adbf;
-    }
-    body[data-accent="staalpaars"] {
-      --tekst-a: #837bb3;
-      --tekst-b: #94abbc;
-      --tekst-vast: #a0accc;
-      --tekst-link: #a3b2c6;
-    }
+    @media (min-width: 701px) {
+      .hero h1 {
+        font-size: clamp(4rem, 7vw, 5rem);
+        margin-bottom: 1.75rem;
+      }
 
-    .grad {
-      background-image: linear-gradient(120deg, var(--tekst-a), var(--tekst-b));
-    }
-    .t-role-accent,
-    .t-when,
-    .group-label { color: var(--tekst-vast); }
-    .group-label-private { color: var(--gold); }
-    .p-link,
-    .contact .lede a { color: var(--tekst-link); }
-    .p-badge:not(.p-badge-private) {
-      color: var(--tekst-vast);
-      background: color-mix(in srgb, var(--tekst-vast) 11%, transparent);
-      border-color: color-mix(in srgb, var(--tekst-vast) 28%, transparent);
-    }
+      .hero .lede {
+        max-width: 39rem;
+        margin-bottom: 1.8rem;
+        font-size: 1.22rem;
+      }
 
-    .accent-picker {
-      position: sticky;
-      top: 4.4rem;
-      z-index: 19;
-      background: rgba(27, 32, 48, 0.95);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(8px);
-    }
-    .accent-picker-inner {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
-      min-height: 3.4rem;
-      padding-block: 0.55rem;
-    }
-    .accent-picker p {
-      margin-right: 0.25rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    .accent-button {
-      appearance: none;
-      color: var(--muted);
-      background: var(--bg-soft);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 0.38rem 0.68rem;
-      font: 500 0.78rem var(--sans);
-      cursor: pointer;
-    }
-    .accent-button:hover { color: var(--ink); border-color: var(--tekst-vast); }
-    .accent-button[aria-pressed="true"] {
-      color: var(--bg);
-      background: var(--tekst-vast);
-      border-color: var(--tekst-vast);
-      box-shadow: 0 2px 0 color-mix(in srgb, var(--tekst-vast) 58%, black);
-    }
-    @media (max-width: 760px) {
-      .accent-picker { position: relative; top: auto; }
-      .accent-picker-inner { flex-wrap: wrap; padding-block: 0.75rem; }
-      .accent-picker p { width: 100%; margin: 0; text-align: center; }
+      .hero-links {
+        gap: 1rem;
+      }
+
+      .hero-links .btn-accent {
+        padding: 0.9rem 1.5rem;
+        font-size: 1rem;
+      }
     }
   </style>
+  <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
 </head>
-<body data-accent="violet">
+<body>
 
   <div id="bg-app" aria-hidden="true"></div>
-
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <!-- <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="wordmark">Bo Vermote</a>
       <nav aria-label="Main">
@@ -134,19 +61,7 @@
         </ul>
       </nav>
     </div>
-  </header>
-
-  <nav class="accent-picker" aria-label="Tekstkleur kiezen">
-    <div class="container accent-picker-inner">
-      <p>Tekstkleur:</p>
-      <button class="accent-button" type="button" data-accent="violet" aria-pressed="true">Violet</button>
-      <button class="accent-button" type="button" data-accent="lavendel" aria-pressed="false">Lavendel</button>
-      <button class="accent-button" type="button" data-accent="pruim" aria-pressed="false">Pruim</button>
-      <button class="accent-button" type="button" data-accent="indigo" aria-pressed="false">Indigo</button>
-      <button class="accent-button" type="button" data-accent="rookpaars" aria-pressed="false">Rookpaars</button>
-      <button class="accent-button" type="button" data-accent="staalpaars" aria-pressed="false">Staalpaars</button>
-    </div>
-  </nav>
+  </header> -->
 
   <main id="main">
 
@@ -159,7 +74,8 @@
           selection of research projects, web applications and tools I’ve built.
         </p>
         <ul class="hero-links">
-          <li><a href="#work" class="btn-accent">Explore projects <i class="ph ph-arrow-down-right"></i></a></li>
+          <li><a href="#work" class="btn-accent">Explore projects</a></li>
+          <li><a href="#contact" class="btn-accent">Contact</a></li>
         </ul>
 
       </div>
@@ -171,19 +87,18 @@
         <div class="about-grid">
           <div>
             <h2 class="about-lede">
-              What started as a <span class="grad">data</span> hobby escalated.
+              It started as a <span class="grad">data</span> hobby.
             </h2>
             <p>
-              I went from presenting research at my university’s expertise centre
-              to freelance data research at an AI startup in Ghent’s Wintercircus.
-              I also teach kids to code at CodeFever and joined a public speaking
-              club to improve my communication skills.
+              I went from voluntarily conducting and presenting research at my
+              university’s expertise centre to freelance data research at an AI
+              startup in Ghent’s Wintercircus. I also teach kids to code at
+              CodeFever and joined a public speaking club.
             </p>
             <p>
-              In 2026, I started my own company. I’m building LexVind, helping law
-              firms get discovered through AI agents, and an AI salary recommender
-              offering realistic, data backed pay ranges for IT &amp; data
-              professionals.
+              In 2026, I started my own company. I do various freelance IT
+              projects<br> from performing research to building end-to-end data
+              platforms.
             </p>
             <p>
               <span class="about-punch punch-marker">All of it while studying full time.</span>
@@ -194,10 +109,11 @@
             <aside class="about-card">
             <p class="card-label">Profile</p>
             <ul class="plain-list">
-              <li><i class="ph ph-graduation-cap"></i> Applied Data Intelligence @ Thomas More</li>
               <li><i class="ph ph-buildings"></i> Founder of LexVind @ 2026</li>
+              <li><i class="ph ph-graduation-cap"></i> Applied Data Intelligence @ Thomas More</li>
+              <li><i class="ph ph-flask"></i> Research experience @ university &amp; startups</li>
               <li><i class="ph ph-chalkboard-teacher"></i> Teaching kids to code @ CodeFever</li>
-              <li><i class="ph ph-microphone-stage"></i> Toastmasters public speaking club member</li>
+              <li><i class="ph ph-microphone-stage"></i> Toastmasters public speaking @ club member</li>
             </ul>
             </aside>
           </aside>
@@ -211,27 +127,27 @@
         <h2 class="section-title">Experience</h2>
         <ol class="timeline">
           <li class="reveal">
-            <p class="t-when">2026–now</p>
+            <p class="t-when">2026 - now</p>
             <h3 class="t-role"><span class="t-role-accent">Founder</span> LexVind</h3>
-            <p class="t-desc">LexVind helps lawyers get found by AI agents. Visibility where clients actually search now.</p>
+            <p class="t-desc">LexVind helps lawyers get found by AI agents. Visibility where clients actually search.</p>
           </li>
           <li class="reveal">
-            <p class="t-when">2026–now</p>
+            <p class="t-when">2026 - now</p>
             <h3 class="t-role"><span class="t-role-accent">Assistant-teacher</span> CodeFever</h3>
             <p class="t-desc">Assisting programming classes and guiding students in Mechelen.</p>
           </li>
           <li class="reveal">
             <p class="t-when">Spring 2026</p>
             <h3 class="t-role"><span class="t-role-accent">Freelance data researcher</span> Exhibitly.ai</h3>
-            <p class="t-desc">Research inside an AI startup in the Wintercircus, Ghent.</p>
+            <p class="t-desc">Research inside AI startup in Wintercircus Ghent</p>
           </li>
           <li class="reveal">
-            <p class="t-when">2025–2026</p>
+            <p class="t-when">2025 - 2026</p>
             <h3 class="t-role"><span class="t-role-accent">Assistant-researcher</span> Expertise Centre for Sustainable Entrepreneurship</h3>
-            <p class="t-desc">Project #LokImpact: presented my own analysis and conclusions.</p>
+            <p class="t-desc">Collaborated on a research project presented my own analysis and conclusions.</p>
           </li>
           <li class="reveal">
-            <p class="t-when">2024–2025</p>
+            <p class="t-when">2024 - 2025</p>
             <h3 class="t-role"><span class="t-role-accent">Student ambassador</span> Unibuddy</h3>
             <p class="t-desc">Helped prospective students figure out whether my school was right for them.</p>
           </li>
@@ -250,7 +166,29 @@
 
         <div class="work-split">
         <div class="work-col">
-        <p class="group-label"><i class="ph ph-globe"></i> Public</p>
+        <!-- Projectkat tijdelijk uitgeschakeld. Voeg bij herstel work-col-cat toe aan de kolom.
+        <svg class="project-cat" xmlns="http://www.w3.org/2000/svg" width="462" height="1016" viewBox="0 0 462 1016" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="project-cat-head-clip">
+              <rect width="462" height="320"/>
+            </clipPath>
+            <clipPath id="project-cat-tail-clip">
+              <path d="M330 490H462V920H365V820L378 802V715L330 647Z"/>
+            </clipPath>
+            <clipPath id="project-cat-body-clip">
+              <path clip-rule="evenodd" d="M0 320H462V1016H0ZM330 490H462V920H365V820L378 802V715L330 647Z"/>
+            </clipPath>
+          </defs>
+          <g class="project-cat-tail">
+            <image href="img/project-cat.png" width="462" height="1016" clip-path="url(#project-cat-tail-clip)"/>
+          </g>
+          <image href="img/project-cat.png" width="462" height="1016" clip-path="url(#project-cat-body-clip)"/>
+          <g class="project-cat-head">
+            <image href="img/project-cat.png" width="462" height="1016" clip-path="url(#project-cat-head-clip)"/>
+          </g>
+        </svg>
+        -->
+        <p class="group-label"><i class="ph ph-globe"></i> Public <!-- <button class="cat-motion-toggle" type="button" aria-label="Kattenanimatie pauzeren" aria-pressed="false" hidden><i class="ph ph-pause" aria-hidden="true"></i></button> --></p>
         <div class="projects">
 
           <article class="project reveal">
@@ -315,8 +253,9 @@
               <span class="p-badge">Desktop app</span>
             </div>
             <p>
-              A desktop app that builds its own interface around your role, so
-              people only see the company data they are allowed to.
+              A desktop app focused on securing sensitive data that builds
+              its own interface around the user's role, so the user only sees
+              the data they are allowed to.
             </p>
             <div class="p-links">
               <a class="p-link" href="https://github.com/Elliotwhoisalsobo/VaultViewer" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i> Source</a>
@@ -340,9 +279,13 @@
             </div>
             <p>
               Do city events really boost local retail? Data driven
-              entrepreneurship research at Thomas More, where I presented my own
-              analysis and conclusions.
+              entrepreneurship research at Thomas More university. Collaborated
+              on a research project presented my own analysis and
+              conclusions.
             </p>
+            <div class="p-links">
+              <a class="p-link" href="https://thomasmore.be/nl/onderzoek/projecten/lokimpact" target="_blank" rel="noopener"><i class="ph ph-arrow-up-right" aria-hidden="true"></i> Info</a>
+            </div>
             <ul class="p-tags">
               <li>Python</li><li>Statistics</li><li>Jupyter Notebook</li>
             </ul>
@@ -354,12 +297,11 @@
               <span class="p-badge p-badge-private">Data product</span>
             </div>
             <p>
-              What should an IT or data professional in Belgium earn? A
-              recommender offering realistic pay ranges, since no good source
-              for this market exists.
+              What should IT &amp; data professionals in Belgium earn? A
+              recommender engine offering realistic pay ranges.
             </p>
             <ul class="p-tags">
-              <li>Python</li><li>PostgreSQL</li><li>C#</li><li>Docker</li>
+              <li>ML</li><li>Recommender</li><li>Google Cloud</li><li>C#</li><li>Docker</li>
             </ul>
           </article>
 
@@ -373,7 +315,7 @@
               of messy scraped listings into one traceable database.
             </p>
             <ul class="p-tags">
-              <li>PostgreSQL</li><li>PL/pgSQL</li><li>ETL pipelines</li>
+              <li>PostgreSQL</li><li>Data modelling</li><li>ETL pipelines</li>
             </ul>
           </article>
 
@@ -403,10 +345,11 @@
         <h2 id="hackathons-title" class="section-title">Hackathons &amp; challenges</h2>
         <ul class="award-list">
           <li class="reveal"><div><h3>SD Worx challenge</h3><p>Tectonic Hackathon</p></div><span>Participant</span></li>
-          <li class="reveal"><div><h3>Future of IT Leaders in Belgium: Data &amp; AI Challenge 2026</h3><p>Editx</p></div><span>Top scorer</span></li>
-          <li class="reveal"><div><h3>CIO Challenge 2026</h3><p>BNP Paribas Fortis</p></div><span>Top scorer</span></li>
-          <li class="reveal"><div><h3>Business analist challenge</h3><p>FOD Financiën</p></div><span>Finalist, top 40/800</span></li>
-          <li class="reveal"><div><h3>Next gen barcode IT challenge</h3><p>Colruyt</p></div><span>Finalist, top 20/400</span></li>
+          <li class="reveal"><div><h3>CIO Challenge</h3><p>BNP Paribas Fortis</p></div><span>Top scorer</span></li>
+          <li class="reveal"><div><h3>Future of IT Leaders in Belgium: Data &amp; AI Challenge</h3><p>Editx</p></div><span>Finalist top 75 of 630</span></li>
+          <li class="reveal"><div><h3>Business analist challenge</h3><p>FOD Financiën</p></div><span>Finalist top 40 of 800</span></li>
+          <li class="reveal"><div><h3>Next gen barcode IT challenge</h3><p>Colruyt</p></div><span>Finalist top 20 of 400</span></li>
+          <li class="reveal"><div><h3>Area contest Dutch public speaking Belgium</h3><p>Toastmasters</p></div><span>Winner</span></li>
         </ul>
       </div>
     </section>
@@ -434,22 +377,11 @@
     </div>
   </footer>
 
-  <script src="https://unpkg.com/three@0.149.0/build/three.min.js" defer></script>
-  <script src="js/bg-rain.js" defer></script>
-  <script>
-    const accentKnoppen = document.querySelectorAll(".accent-button");
-
-    accentKnoppen.forEach((knop) => {
-      knop.addEventListener("click", () => {
-        document.body.dataset.accent = knop.dataset.accent;
-        accentKnoppen.forEach((andereKnop) => {
-          andereKnop.setAttribute("aria-pressed", String(andereKnop === knop));
-        });
-      });
-    });
-  </script>
   <script src="js/main.js"></script>
+  <script src="js/slideshow.js" defer></script>
+  <!-- <script src="js/project-cat.js" defer></script> -->
   <script src="js/kat-footer.js" defer></script>
+  <script src="js/hackathon-cat.js" defer></script>
   <script src="js/favicon.js" defer></script>
 </body>
 </html>

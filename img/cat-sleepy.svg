@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="stil" width="240" height="200" viewBox="0 0 240 200" role="img" aria-labelledby="titel beschrijving">
+  <title id="titel">Een slaperige kat op de rand</title>
+  <desc id="beschrijving">Een zwarte pixelkat dommelt met zijn kop op zijn pootjes. Zijn rug beweegt zacht met zijn ademhaling en één wit sokje hangt over de rand op y=140.</desc>
+  <style>
+    .fur { fill: #141414; stroke: #f4f4f4; stroke-width: 4; stroke-linejoin: miter; }
+    .white { fill: #f4f4f4; }
+    .line { fill: none; stroke: #f4f4f4; stroke-width: 2; stroke-linecap: square; }
+    .back { transform-origin: 150px 138px; animation: breathe 4.8s ease-in-out infinite; }
+    .head { animation: settle 4.8s ease-in-out infinite; }
+    .tail { transform-origin: 178px 124px; animation: curl 7s ease-in-out infinite; }
+    .sleep { opacity: 0; animation: dream 4.8s linear infinite; }
+    .sleep-second { animation-delay: 1.6s; }
+    @keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.07); } }
+    @keyframes settle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1px); } }
+    @keyframes curl { 0%, 70%, 100% { transform: rotate(0); } 80%, 90% { transform: rotate(-5deg); } }
+    @keyframes dream { 0%, 15% { opacity: 0; transform: translate(0, 0); } 30%, 55% { opacity: 0.65; } 85%, 100% { opacity: 0; transform: translate(8px, -20px); } }
+    :root:target * { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g class="tail" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M178 124H194V142H200V160H190V170H180V162" stroke="#f4f4f4" stroke-width="12"/>
+    <path d="M178 124H194V142H200V160H190V170H180V162" stroke="#141414" stroke-width="4"/>
+  </g>
+  <path class="fur back" d="M108 108V98H122V92H158V98H174V104H182V116H188V132H180V138H104V130H98V114H108Z"/>
+  <path class="fur" d="M114 124H132V146H128V158H108V148H114Z"/>
+  <path class="white" d="M114 148H126V156H110V152H114Z"/>
+  <path d="M118 151V156" stroke="#141414" stroke-width="2"/>
+  <g class="head">
+    <path class="fur" d="M58 100V72H64V78H70V84H76V90H108V84H114V78H120V72H126V100H132V120H126V132H114V138H64V132H52V120H48V100Z"/>
+    <path class="white" d="M64 87H68V93H72V97H64ZM116 93V87H120V97H112V93Z"/>
+    <path class="white" d="M66 114H80V118H66ZM100 114H114V118H100ZM86 122H94V126H86Z"/>
+    <path class="line" d="M56 114H40M56 122H44M124 114H140M124 122H136"/>
+    <path class="white" d="M60 132H76V138H60ZM96 132H112V138H96Z"/>
+    <path d="M68 134V138M104 134V138" stroke="#141414" stroke-width="2"/>
+  </g>
+  <g class="white" aria-hidden="true">
+    <path class="sleep" d="M144 70H156V73H153V76H150V79H156V82H144V79H147V76H150V73H144Z"/>
+    <path class="sleep sleep-second" d="M162 60H174V63H171V66H168V69H174V72H162V69H165V66H168V63H162Z"/>
+  </g>
+</svg>

@@ -14,6 +14,70 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/kat-footer.css">
+  <link rel="stylesheet" href="css/hackathon-cat.css">
+  <style>
+    html {
+      scrollbar-color: var(--accent) #171d2d;
+      scrollbar-width: thin;
+      scrollbar-gutter: stable;
+    }
+
+    @supports selector(::-webkit-scrollbar) {
+      html {
+        scrollbar-color: auto;
+        scrollbar-width: auto;
+      }
+
+      ::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #171d2d;
+      }
+
+      ::-webkit-scrollbar-button {
+        display: none;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        border: 3px solid #171d2d;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #b0a6ff, var(--accent));
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #c8c1ff, #9d90ff);
+      }
+
+      ::-webkit-scrollbar-corner {
+        background: #171d2d;
+      }
+    }
+
+    @media (min-width: 701px) {
+      .hero h1 {
+        font-size: clamp(4rem, 7vw, 5rem);
+        margin-bottom: 1.75rem;
+      }
+
+      .hero .lede {
+        max-width: 39rem;
+        margin-bottom: 1.8rem;
+        font-size: 1.22rem;
+      }
+
+      .hero-links {
+        gap: 1rem;
+      }
+
+      .hero-links .btn-accent {
+        padding: 0.9rem 1.5rem;
+        font-size: 1rem;
+      }
+    }
+  </style>
   <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SKZTM5ZJ2H"></script>
@@ -27,7 +91,6 @@
 <body>
 
   <div id="bg-app" aria-hidden="true"></div>
-
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- <header class="site-header">
@@ -70,17 +133,17 @@
         <div class="about-grid">
           <div>
             <h2 class="about-lede">
-              What started as a <span class="grad">data</span> hobby escalated.
+              It started as a <span class="grad">data</span> hobby.
             </h2>
             <p>
-              I went from presenting research at my university’s expertise centre
-              to freelance data research at an AI startup in Ghent’s Wintercircus.
-              I also teach kids to code at CodeFever and joined a public speaking
-              club.
+              I went from voluntarily conducting and presenting research at my
+              university’s expertise centre to freelance data research at an AI
+              startup in Ghent’s Wintercircus. I also teach kids to code at
+              CodeFever and joined a public speaking club.
             </p>
             <p>
               In 2026, I started my own company. I do various freelance IT
-              projects, from performing research to building end-to-end data
+              projects<br> from performing research to building end-to-end data
               platforms.
             </p>
             <p>
@@ -92,10 +155,11 @@
             <aside class="about-card">
             <p class="card-label">Profile</p>
             <ul class="plain-list">
-              <li><i class="ph ph-graduation-cap"></i> Applied Data Intelligence @ Thomas More</li>
               <li><i class="ph ph-buildings"></i> Founder of LexVind @ 2026</li>
+              <li><i class="ph ph-graduation-cap"></i> Applied Data Intelligence @ Thomas More</li>
+              <li><i class="ph ph-flask"></i> Research experience @ university &amp; startups</li>
               <li><i class="ph ph-chalkboard-teacher"></i> Teaching kids to code @ CodeFever</li>
-              <li><i class="ph ph-microphone-stage"></i> Toastmasters public speaking club member</li>
+              <li><i class="ph ph-microphone-stage"></i> Toastmasters public speaking @ club member</li>
             </ul>
             </aside>
           </aside>
@@ -109,27 +173,27 @@
         <h2 class="section-title">Experience</h2>
         <ol class="timeline">
           <li class="reveal">
-            <p class="t-when">2026–now</p>
+            <p class="t-when">2026 - now</p>
             <h3 class="t-role"><span class="t-role-accent">Founder</span> LexVind</h3>
-            <p class="t-desc">LexVind helps lawyers get found by AI agents. Visibility where clients actually search now.</p>
+            <p class="t-desc">LexVind helps lawyers get found by AI agents. Visibility where clients actually search.</p>
           </li>
           <li class="reveal">
-            <p class="t-when">2026–now</p>
+            <p class="t-when">2026 - now</p>
             <h3 class="t-role"><span class="t-role-accent">Assistant-teacher</span> CodeFever</h3>
             <p class="t-desc">Assisting programming classes and guiding students in Mechelen.</p>
           </li>
           <li class="reveal">
             <p class="t-when">Spring 2026</p>
             <h3 class="t-role"><span class="t-role-accent">Freelance data researcher</span> Exhibitly.ai</h3>
-            <p class="t-desc">Research inside an AI startup in the Wintercircus, Ghent.</p>
+            <p class="t-desc">Research inside AI startup in Wintercircus Ghent</p>
           </li>
           <li class="reveal">
-            <p class="t-when">2025–2026</p>
+            <p class="t-when">2025 - 2026</p>
             <h3 class="t-role"><span class="t-role-accent">Assistant-researcher</span> Expertise Centre for Sustainable Entrepreneurship</h3>
-            <p class="t-desc">Project #LokImpact: presented my own analysis and conclusions.</p>
+            <p class="t-desc">Collaborated on a research project presented my own analysis and conclusions.</p>
           </li>
           <li class="reveal">
-            <p class="t-when">2024–2025</p>
+            <p class="t-when">2024 - 2025</p>
             <h3 class="t-role"><span class="t-role-accent">Student ambassador</span> Unibuddy</h3>
             <p class="t-desc">Helped prospective students figure out whether my school was right for them.</p>
           </li>
@@ -261,8 +325,9 @@
             </div>
             <p>
               Do city events really boost local retail? Data driven
-              entrepreneurship research at Thomas More university. Presented
-              my own analysis and conclusions.
+              entrepreneurship research at Thomas More university. Collaborated
+              on a research project presented my own analysis and
+              conclusions.
             </p>
             <div class="p-links">
               <a class="p-link" href="https://thomasmore.be/nl/onderzoek/projecten/lokimpact" target="_blank" rel="noopener"><i class="ph ph-arrow-up-right" aria-hidden="true"></i> Info</a>
@@ -326,10 +391,11 @@
         <h2 id="hackathons-title" class="section-title">Hackathons &amp; challenges</h2>
         <ul class="award-list">
           <li class="reveal"><div><h3>SD Worx challenge</h3><p>Tectonic Hackathon</p></div><span>Participant</span></li>
-          <li class="reveal"><div><h3>CIO Challenge 2026</h3><p>BNP Paribas Fortis</p></div><span>Top scorer</span></li>
-          <li class="reveal"><div><h3>Future of IT Leaders in Belgium: Data &amp; AI Challenge 2026</h3><p>Editx</p></div><span>Finalist, top 75/630</span></li>
-          <li class="reveal"><div><h3>Business analist challenge</h3><p>FOD Financiën</p></div><span>Finalist, top 40/800</span></li>
-          <li class="reveal"><div><h3>Next gen barcode IT challenge</h3><p>Colruyt</p></div><span>Finalist, top 20/400</span></li>
+          <li class="reveal"><div><h3>CIO Challenge</h3><p>BNP Paribas Fortis</p></div><span>Top scorer</span></li>
+          <li class="reveal"><div><h3>Future of IT Leaders in Belgium: Data &amp; AI Challenge</h3><p>Editx</p></div><span>Finalist top 75 of 630</span></li>
+          <li class="reveal"><div><h3>Business analist challenge</h3><p>FOD Financiën</p></div><span>Finalist top 40 of 800</span></li>
+          <li class="reveal"><div><h3>Next gen barcode IT challenge</h3><p>Colruyt</p></div><span>Finalist top 20 of 400</span></li>
+          <li class="reveal"><div><h3>Area contest Dutch public speaking Belgium</h3><p>Toastmasters</p></div><span>Winner</span></li>
         </ul>
       </div>
     </section>
@@ -357,11 +423,10 @@
     </div>
   </footer>
 
-  <script src="https://unpkg.com/three@0.149.0/build/three.min.js" defer></script>
-  <script src="js/bg-rain.js" defer></script>
   <script src="js/main.js"></script>
   <!-- <script src="js/project-cat.js" defer></script> -->
   <script src="js/kat-footer.js" defer></script>
+  <script src="js/hackathon-cat.js" defer></script>
   <script src="js/favicon.js" defer></script>
 </body>
 </html>
